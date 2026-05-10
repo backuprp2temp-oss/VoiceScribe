@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceScribe</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <div class="container" role="application" aria-label="VoiceScribe voice typing extension">
+    <header class="app-header">
+      <div class="app-title">
+        <svg class="app-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+          <line x1="8" y1="23" x2="16" y2="23"></line>
+        </svg>
+        <h1>VoiceScribe</h1>
+      </div>
+       <button id="settings-btn" type="button" aria-label="Open settings">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main class="main-content" role="main">
+      <div class="status-card" id="status-card" role="status" aria-live="polite">
+        <div class="status-indicator" id="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text" id="status-text">Ready</span>
+        </div>
+        <div class="status-info">
+          <span id="status-detail" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <button id="record-btn" class="record-btn ripple" aria-label="Start voice recording" aria-pressed="false" title="Click or press Ctrl+Shift+S to start recording">
+        <svg class="mic-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+          <line x1="8" y1="23" x2="16" y2="23"></line>
+        </svg>
+        <span class="btn-text">Start Recording</span>
+      </button>
+
+      <div class="quick-stats">
+        <div class="stat-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span id="api-status" class="stat-value" data-i18n="notConfigured">Not configured</span>
+        </div>
+        <div class="stat-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span id="model-status" data-i18n="model">whisper-large-v3</span>
+        </div>
+      </div>
+
+      <button id="test-connection-btn" class="secondary-btn test-connection-btn" aria-label="Test API connection">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        Test Connection
+      </button>
+
+      <div class="help-text">
+        <p id="help-text">Click the microphone or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> to start/stop recording.</p>
+      </div>
+    </main>
+
+    <section class="settings-panel hidden" id="settings-panel">
+      <div class="settings-header">
+        <h2>Settings</h2>
+        <button id="close-settings" class="close-btn" aria-label="Close settings">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      
+      <form id="settings-form">
+        <div class="form-group">
+          <label for="api-key">
+            Groq API Key
+            <span class="required">*</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="password" id="api-key" placeholder="gsk_..." autocomplete="off">
+            <button type="button" class="toggle-visibility" id="toggle-api-key" aria-label="Show API key">
+              <svg class="eye-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <span class="help-link">Get API key at <a href="https://console.groq.com" target="_blank">console.groq.com</a></span>
+        </div>
+
+        <div class="form-group">
+          <label for="model">Whisper Model</label>
+          <select id="model">
+            <option value="whisper-large-v3">Whisper Large V3 (Most Accurate)</option>
+            <option value="whisper-large-v3-turbo">Whisper Large V3 Turbo (Fast)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="language">Language</label>
+          <select id="language">
+            <option value="auto">Auto-detect</option>
+          </select>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="auto-insert" checked>
+            <span class="checkmark"></span>
+            Auto-insert transcription
+          </label>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="punctuation-mode" checked>
+            <span class="checkmark"></span>
+            Enable punctuation commands
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Save</button>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" id="reset-settings" class="text-btn">Reset to defaults</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  <div id="toast-container"></div>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
